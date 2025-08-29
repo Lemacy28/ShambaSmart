@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Advisor</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/market/">Market</a></li>
+            <li><a href="/fertilizer/">Fertilizer</a></li>
+<!--            <li><a href="/pesticides/">Pesticides</a></li>-->
+            <li><a href="/weather/">Weather</a></li>
+<!--            <li><a href="/finance/">Finance</a></li>-->
+<!--            <li><a href="/equipment/">Equipment</a></li>-->
+            <li><a href="/soil/">Soil</a></li>
+            <li><a href="/crops/">Crop Condition</a></li>
+        </ul>
+    </nav>
+    <!-- Main Content -->
+    <div class="container">
+        <h2>Select Crop to Get Advice</h2>
+        <form method="post" class="crop-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Check</button>
+        </form>
+
+        {% if selected_crop %}
+            <div class="crop-details">
+                <h3>Crop Details: {{ form.cleaned_data.crop_name }}</h3>
+
+                <p><strong>Date Planted:</strong> {{ selected_crop.date_planted }}</p>
+
+                <h4>Needs:</h4>
+                <ul>
+                    {% for need in selected_crop.needs %}
+                        <li>{{ need }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h4>Advice:</h4>
+                <ul>
+                    {% for tip in selected_crop.advice %}
+                        <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h4>Completed Processes</h4>
+                <table class="process-table">
+                    <tr><th>Date</th><th>Process</th></tr>
+                    {% for process in selected_crop.completed_processes %}
+                        <tr>
+                            <td>{{ process.date }}</td>
+                            <td>{{ process.process }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
